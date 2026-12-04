@@ -479,10 +479,20 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
 @media (max-width:760px){
   :root{--head:58px;--dash:68px;--pad:20px}
   body{font-size:16px}
-  #stage{opacity:.28}
   .top{gap:12px}.lockup img{height:22px}
   .projects a.all{padding:11px 14px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}
-  .stop{padding-top:calc(var(--head) + 8px)}
+  /* split screen: the scene stays in a band under the header, the text of the stop scrolls below it */
+  :root{--band:clamp(240px,42vh,400px)}
+  #stage{inset:var(--head) 0 auto 0;height:var(--band);box-shadow:0 1px 0 var(--line)}
+  #film{inset:var(--head) 0 auto 0;height:var(--band)}
+  body.cinema #film{inset:0;height:100%}
+  .scrim{display:none}
+  #scroll{top:calc(var(--head) + var(--band));scroll-snap-type:none;-webkit-mask:linear-gradient(transparent 0,#000 12px,#000 calc(100% - var(--dash) - 26px),transparent calc(100% - var(--dash) - 6px));mask:linear-gradient(transparent 0,#000 12px,#000 calc(100% - var(--dash) - 26px),transparent calc(100% - var(--dash) - 6px))}
+  .stop{align-items:flex-start;padding-top:18px}
+  .in{opacity:1;transform:none}
+  .kick{margin-bottom:12px}
+  h2{font-size:clamp(26px,7vw,31px)}
+  .lead{margin-top:14px}
   .in,.in.wide{width:100%}
   h1{font-size:clamp(32px,9vw,40px)}
   h2{font-size:clamp(28px,7.6vw,34px)}
@@ -512,6 +522,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   .jump,.sg-tog{min-height:44px;font-size:14px;padding:10px 16px}
   .sg-bar .pick button{min-height:44px;padding:8px 13px;font-size:14px}
   .sg-bar{gap:12px}
+  .sg-bar>div>span{font-size:12px}
   .sg-side{grid-template-columns:1fr 1fr}.sg-card{padding:10px 8px 12px 10px;grid-template-columns:26px 1fr}.sg-card svg{display:none}
   .acc summary{min-height:48px;font-size:17px}
   .acc summary::after{width:32px;height:32px}
@@ -548,6 +559,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   .play{gap:18px}
   .count{gap:10px 16px}
 }
+@supports (height:1dvh){@media (max-width:760px){:root{--band:clamp(240px,42dvh,400px)}}}
 @media (prefers-reduced-motion:reduce){
   .in,.go .ic,.chain::after{transition:none;animation:none}
   .in{opacity:1;transform:none}
@@ -567,7 +579,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     <a href="https://pdoeble.github.io/Microtubes-Page/" target="_blank" rel="noopener">MICROTUBES</a>
     <a class="all" href="https://pdoeble.github.io/LandingPage/" target="_blank" rel="noopener">All three</a>
   </nav>
-  <span class="draft">Edition 0.4.3 · draft</span>
+  <span class="draft">Edition 0.4.4 · draft</span>
 </header>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1388,15 +1400,30 @@ function update(p) {
 /* ---------- stage ---------- */
 const cv = $('stage'), cx = cv.getContext('2d');
 let W = 0, H = 0;
+/* phones: the stage is a band under the header. Scenes are drawn on a PHONE_W wide sheet that is scaled to the band. */
+const PHONE = matchMedia('(max-width: 760px)'), PHONE_W = 520;
 function resize() {
   const d = Math.min(2, window.devicePixelRatio || 1);
-  W = window.innerWidth; H = window.innerHeight;
-  cv.width = Math.round(W * d); cv.height = Math.round(H * d);
-  cx.setTransform(d, 0, 0, d, 0, 0);
+  if (PHONE.matches) {
+    const r = cv.getBoundingClientRect(), s = r.width / PHONE_W;
+    W = PHONE_W; H = r.height / s;
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    cx.setTransform(d * s, 0, 0, d * s, 0, 0);
+  } else {
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    cx.setTransform(d, 0, 0, d, 0, 0);
+  }
   measure();
+}
+/* phones: the band keeps the scene of a stop while its text scrolls, and changes over only near the end of the stop */
+function phonePos(p) {
+  const k = Math.min(L - 1, Math.floor(p)), f = p - k;
+  return k + clamp((f - .75) / .25, 0, 1);
 }
 /* where a scene may draw: right of the text on wide screens, dimmed behind it on narrow ones */
 function region() {
+  if (PHONE.matches) return { x: 10, y: 8, w: W - 20, h: H - 16, a: 1 };
   const pad = clamp(W * .05, 22, 88), x = Math.max(W * .5, pad + 650), w = W - x - pad;
   if (W < 980 || w < 380) return { x: pad, y: 84, w: W - 2 * pad, h: H - 84 - 124, a: .16 };
   return { x, y: 92, w, h: H - 92 - 132, a: 1 };
@@ -1415,7 +1442,7 @@ function paint(name, t, R, alpha) {
 }
 let filmShown = -1;
 function frame(ms) {
-  const t = REDUCED ? 4 : ms / 1000, p = scrollPos();
+  const t = REDUCED ? 4 : ms / 1000, p = PHONE.matches ? phonePos(scrollPos()) : scrollPos();
   update(p);
   cx.clearRect(0, 0, W, H);
   const k = Math.min(L - 1, Math.floor(p)), f = p - k;
@@ -1804,7 +1831,11 @@ SCENES.consortium = (t, R) => {
     dot(mix(x, mx, ph), mix(y, my, ph), 2, COL.white, Math.sin(ph * Math.PI) * .8);
     if (associated) { dot(x, y, 5, COL.deep, 1); al(1); cx.strokeStyle = COL.pale; cx.lineWidth = 1.3; cx.setLineDash([2, 2]); cx.beginPath(); cx.arc(x, y, 5, 0, TAU); cx.stroke(); cx.setLineDash([]); }
     else dot(x, y, 5, COL.pale, 1);
-    al(1); text(name, x + (left ? -13 : 13), y, { a: left ? 'right' : 'left', s: 13.5, w: 600, c: associated ? COL.pale : COL.white });
+    al(1);
+    if (PHONE.matches && name.length > 20) {                        // the long university name takes two lines on a phone
+      const cut = name.indexOf(' Sciences'), o = { a: left ? 'right' : 'left', s: 13.5, w: 600, c: COL.white };
+      text(name.slice(0, cut), x + (left ? -13 : 13), y - 8, o); text(name.slice(cut + 1), x + (left ? -13 : 13), y + 8, o);
+    } else text(name, x + (left ? -13 : 13), y, { a: left ? 'right' : 'left', s: 13.5, w: 600, c: associated ? COL.pale : COL.white });
   });
   dot(mx, my, 30 + 1.5 * Math.sin(t * 1.6), COL.mint, 1); al(1);
   text('16', mx, my + 1, { a: 'center', s: 24, w: 700, head: 1, c: '#0d262d' });
@@ -1931,9 +1962,9 @@ SCENES.radar = (t, R, age) => {
   /* legend */
   const ly = B.y + B.h + 16, lx = B.x + B.w * .04;
   al(.9); cx.setLineDash([6, 5]); seg(lx, ly, lx + 30, ly, COL.white, .9, 1.6); cx.setLineDash([]);
-  al(1); text(`Every signal at its own 95th percentile: ${RAD.allHigh} of ${RAD.n} vehicles are that high everywhere`, lx + 40, ly, { s: 12.5, c: COL.pale });
+  al(1); text(PHONE.matches ? `Every signal at its 95th percentile: ${RAD.allHigh} of ${RAD.n} vehicles` : `Every signal at its own 95th percentile: ${RAD.allHigh} of ${RAD.n} vehicles are that high everywhere`, lx + 40, ly, { s: 12.5, c: COL.pale });
   seg(lx, ly + 24, lx + 30, ly + 24, COL.hi, 1, 2.2);
-  al(1); text('Representative customer for 95% of the fleet, loads coupled', lx + 40, ly + 24, { s: 12.5, c: COL.white, w: 600 });
+  al(1); text(PHONE.matches ? 'Representative customer, loads coupled' : 'Representative customer for 95% of the fleet, loads coupled', lx + 40, ly + 24, { s: 12.5, c: COL.white, w: 600 });
   tag('SIMULATED FLEET', B.x + B.w, Math.max(R.y - 4, B.y - 4));
 };
 
