@@ -475,6 +475,79 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   .where{display:none}.dash{grid-template-columns:1fr}
   .chapters{display:none}
 }
+/* phones: 360-430 px wide and touch. Everything here sits inside a narrow-screen query, so wider windows keep the layout above. */
+@media (max-width:760px){
+  :root{--head:58px;--dash:68px;--pad:20px}
+  body{font-size:16px}
+  #stage{opacity:.28}
+  .top{gap:12px}.lockup img{height:22px}
+  .projects a.all{padding:11px 14px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+  .stop{padding-top:calc(var(--head) + 8px)}
+  .in,.in.wide{width:100%}
+  h1{font-size:clamp(32px,9vw,40px)}
+  h2{font-size:clamp(28px,7.6vw,34px)}
+  .lead{font-size:17px}
+  .fine,.fine.tag{font-size:14px}
+  .by{flex-direction:column;gap:12px}
+  .start{gap:12px}
+  .go,.ghost{min-height:48px;justify-content:center}
+  .more{min-height:44px;margin-top:14px;padding:10px 0;margin-right:22px}.more + .more{margin-left:0}
+  .more:hover{gap:10px}
+  .kick{font-size:13.5px;flex-wrap:wrap;row-gap:2px}
+  .card{padding:16px 16px 18px}
+  .sum{font-size:14px}
+  .ctl label{font-size:15px}
+  .ctl input{box-sizing:content-box;height:6px;padding:19px 0;margin:0;background-clip:content-box;-webkit-tap-highlight-color:transparent}
+  .ctl input::-webkit-slider-thumb{width:28px;height:28px;box-shadow:0 0 0 6px rgba(82,171,152,.3)}
+  .ctl input::-moz-range-thumb{width:28px;height:28px}
+  .pick button{min-height:44px;font-size:15px}
+  .pick.solo button{min-height:44px}
+  .dots button{width:24px;height:44px;margin:-22px 0 0 -12px}
+  .dots button::before{inset:18px 8px}.dots button.on::before{inset:15px 5px}
+  .dash{gap:4px}
+  .qa span{grid-template-columns:64px 1fr}
+  .price>div{grid-template-columns:1fr auto}
+  .hub button{min-height:56px;padding:12px 16px}
+  .hub span{font-size:14px}
+  .jump,.sg-tog{min-height:44px;font-size:14px;padding:10px 16px}
+  .sg-bar .pick button{min-height:44px;padding:8px 13px;font-size:14px}
+  .sg-bar{gap:12px}
+  .sg-side{grid-template-columns:1fr 1fr}.sg-card{padding:10px 8px 12px 10px;grid-template-columns:26px 1fr}.sg-card svg{display:none}
+  .acc summary{min-height:48px;font-size:17px}
+  .acc summary::after{width:32px;height:32px}
+  dialog#detail{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border-width:0}
+  dialog#detail>header{padding:10px 12px 10px 16px;gap:12px}
+  .x{width:44px;height:44px}
+  .dt-body{padding:18px 16px 28px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .dt-body h3{font-size:23px;margin:26px 0 10px}
+  .cols,.tiles,.stats,.groups,.people,.figs,.todo{grid-template-columns:1fr}
+  .stats.one{grid-template-columns:1fr}
+  .cols>div,.tiles>div,.stats>div,.flow>div{padding:14px 16px}
+  .groups section>div,.duo.lock section>div{grid-template-columns:1fr;gap:2px}
+  .viz{padding:12px 10px 10px;overflow-x:hidden;position:relative}
+  .viz.wide svg,.sg-map svg{min-width:0}
+  .viz.zoomed{overflow-x:auto}.viz.zoomed.wide svg{min-width:760px}
+  .viz.wide:not(.zoomed)::after{content:'Tap to enlarge';display:block;margin-top:8px;font-family:var(--head-font);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mint-hi)}
+  .viz.wide.zoomed::after{content:'Tap to fit';display:block;margin-top:8px;font-family:var(--head-font);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mint-hi)}
+  .szv{overflow-x:hidden}.szv svg{min-width:0}
+  .szv.zoomed{overflow-x:auto}.szv.zoomed svg{min-width:640px}
+  .sg-map{overflow-x:hidden}
+  .cmap [data-viz]{max-width:100%}
+  .io b{white-space:normal}
+  .dt-body .sg-read{min-height:5.2em;font-size:14px}
+  .mat,.mat tbody,.mat tr,.mat td{display:block;width:100%}
+  .mat tr:first-child{display:none}
+  .mat tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .mat td{border:0;padding:3px 0}
+  .mat td:first-child{font-family:var(--head-font);font-weight:600;font-size:16px}
+  .tagc,.src p small,.rq small{font-size:12px}
+  .dt-body p a{display:inline-block;padding:12px 0}
+  .sg-bar .pick button{min-width:44px}
+  .pill{font-size:13.5px}
+  .people>div{grid-template-columns:44px 1fr}
+  .play{gap:18px}
+  .count{gap:10px 16px}
+}
 @media (prefers-reduced-motion:reduce){
   .in,.go .ic,.chain::after{transition:none;animation:none}
   .in{opacity:1;transform:none}
@@ -494,7 +567,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     <a href="https://pdoeble.github.io/Microtubes-Page/" target="_blank" rel="noopener">MICROTUBES</a>
     <a class="all" href="https://pdoeble.github.io/LandingPage/" target="_blank" rel="noopener">All three</a>
   </nav>
-  <span class="draft">Edition 0.4.2 · draft</span>
+  <span class="draft">Edition 0.4.3 · draft</span>
 </header>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -510,7 +583,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     <h1>Design for how fleets are really used.</h1>
     <p class="lead">LOAD-ENCODE-AI condenses what a vehicle fleet experiences into a compact statistical model. Engineers use it to <b>size and test for real use</b>. The raw data stays with its owner.</p>
     <div class="by">
-      <span><b>Dr.-Ing. Tim Martini</b>Road-test emulation, signal synthesis</span>
+      <span><b>Tim Martini</b>Road-test emulation, signal synthesis</span>
       <span><b>Philip Döbler</b>Thermal systems, copula modelling</span>
       <span><b>Sebastian Körner</b>Calibration, XiL validation</span>
     </div>
@@ -518,7 +591,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
       <button class="go" data-goto="1">Follow the data <svg class="ic"><use href="#i-down"/></svg></button>
       <button class="ghost" id="filmOpen"><svg class="ic"><use href="#i-play"/></svg> Watch the film · 1 min</button>
     </div>
-    <p class="fine tag">Film: AI-generated. Hochschule Esslingen.</p>
+    <p class="fine tag">Film: AI-generated. University of Applied Sciences Esslingen.</p>
   </div></section>
 
   <section class="stop c1" data-scene="scale" data-chapter="Problem" data-name="The balance"><div class="in">
@@ -527,7 +600,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     <div class="facts tight">
       <div><b>Customer</b><span>sets the load through driving style, climate and route</span></div>
       <div><b>Load</b><span>varies from customer to customer and is barely known at design time</span></div>
-      <div><b>Safety factor</b><span>bridges the uncertainty, and makes parts heavier and costlier than they need to be</span></div>
+      <div><b>Safety factor</b><span>covers the uncertainty, but makes parts heavier and costlier than they need to be</span></div>
       <div><b>Strength</b><span>of material and part can be tested well in the lab</span></div>
     </div>
     <p class="fine">Our hypothesis: the better real use is known, the smaller the reserve can be. No published source puts a number on that saving yet.</p>
@@ -543,7 +616,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
         <div><label for="jRho">How strongly two loads move together <output id="jRhoO"></output></label><input type="range" id="jRho" min="0" max="90" step="1" value="75"></div>
       </div>
       <div class="pair">
-        <div><b id="jAlone">150 + 150</b><span>trips above each limit, counted alone. It never changes.</span></div>
+        <div><b id="jAlone">150 + 150</b><span>trips above each limit, counted separately. It never changes.</span></div>
         <div class="hot"><b id="jBoth">0</b><span>of 1,500 trips above both limits at once</span></div>
       </div>
     </div>
@@ -559,7 +632,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
       <li><b>Link</b><span>pairs of signals in a tree of copulas, a vine</span></li>
       <li><b>Store</b><span>tables and a few parameters per vehicle, with schema and version</span></li>
     </ol>
-    <p class="fine">Vine copulas describe which loads occur together. Time order needs a separate model and its own validation.</p>
+    <p class="fine">Vine copulas describe which loads occur together. The order of loads in time needs a separate model and its own validation.</p>
     <button class="more" data-detail="encoder">Look inside the encoder <svg class="ic"><use href="#i-open"/></svg></button>
   </div></section>
 
@@ -589,7 +662,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
         <span><i>Today</i>Test profiles from standard cycles and experience</span>
         <span class="new"><i>Planned</i>Programme checked against real operating points, gaps proposed as test cases</span></div>
     </div>
-    <p class="fine">Target picture, not a result. Every answer comes with its data basis and its uncertainty. The engineer keeps the decision.</p>
+    <p class="fine">Target state, not a result. Every answer comes with its data basis and its uncertainty. The engineer keeps the decision.</p>
     <button class="more" data-detail="decision">Three example answers <svg class="ic"><use href="#i-open"/></svg></button> <button class="more" data-detail="usecases">All use cases <svg class="ic"><use href="#i-open"/></svg></button> <button class="more" data-detail="segments">Segment a fleet yourself <svg class="ic"><use href="#i-open"/></svg></button>
   </div></section>
 
@@ -606,7 +679,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
       <button data-detail="vmodel"><b>Where it enters development</b><span>Requirements and tests in the V-model</span></button>
       <button data-detail="open"><b>What is new, what is open</b><span>Four research questions, each with a fallback</span></button>
     </div>
-    <button class="more" data-detail="faq">Hard questions <svg class="ic"><use href="#i-open"/></svg></button> <button class="more" data-detail="glossary">Terms <svg class="ic"><use href="#i-open"/></svg></button>
+    <button class="more" data-detail="faq">Hard questions <svg class="ic"><use href="#i-open"/></svg></button> <button class="more" data-detail="glossary">Glossary <svg class="ic"><use href="#i-open"/></svg></button>
   </div></section>
 
   <section class="stop c3" data-scene="signals" data-chapter="Proof" data-name="Today"><div class="in">
@@ -625,11 +698,11 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     <p class="kick">Proof <em>The stage</em></p>
     <h2>We present the method in Vienna. The implementation stays ours.</h2>
     <div class="facts">
-      <div><b>April 2027</b><span>48th International Vienna Motor Symposium, 21–23 April. Our paper is accepted as a virtual presentation</span></div>
+      <div><b>April 2027</b><span>48th International Vienna Motor Symposium, 21–23 April. Our paper has been accepted as a virtual presentation</span></div>
       <div><b>On stage</b><span>the principle, tested on a synthetic benchmark: does keeping the dependence between loads change a thermal design decision?</span></div>
       <div><b>Closed</b><span>the compiled vehicle runtime, the data schema, the fleet software and all fleet data</span></div>
     </div>
-    <p class="fine">The manuscript is due at the end of January 2027 and needs the release of the industry partner. Its results are not public yet, so none are shown here.</p>
+    <p class="fine">The manuscript is due at the end of January 2027 and needs approval from the industry partner. Its results are not public yet, so none are shown here.</p>
     <button class="more" data-detail="vienna">What we publish, what we keep <svg class="ic"><use href="#i-open"/></svg></button>
   </div></section>
 
@@ -639,7 +712,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     <div class="facts">
       <div><b>14 + 2</b><span>consortium and associated partners across road, rail and unmanned aviation</span></div>
       <div><b>30 Oct 2026</b><span>project outline submitted to the German research ministry (BMFTR)</span></div>
-      <div><b>€10–20 m</b><span>is the usual grant per consortium in this programme. A decision is expected by February 2027</span></div>
+      <div><b>€10–20m</b><span>is the usual grant per consortium in this programme. A decision is expected by February 2027</span></div>
     </div>
     <p class="fine">Nothing is granted, and there is no entitlement to funding. The partners are research partners, not customers.</p>
     <button class="more" data-detail="consortium">Who is on board <svg class="ic"><use href="#i-open"/></svg></button>
@@ -655,7 +728,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
         <div class="pick" id="mRegion" role="group" aria-label="Region"><button data-firms="443" data-key="dach" class="on" aria-pressed="true">DACH · 443 firms</button><button data-firms="2338" data-key="eu" aria-pressed="false">EU-27 · 2,338 firms</button></div>
         <div><label for="mPer">Relevant teams per firm <output id="mPerO"></output></label><input type="range" id="mPer" min="1" max="4" step="1" value="2"></div>
         <div><label for="mFit">Share that fits and can buy <output id="mFitO"></output></label><input type="range" id="mFit" min="1" max="30" step="1" value="5"></div>
-        <div class="span"><label for="mVal">Value per team and year <output id="mValO"></output></label><input type="range" id="mVal" min="10" max="300" step="10" value="60"></div>
+        <div class="span"><label for="mVal">Value per team per year <output id="mValO"></output></label><input type="range" id="mVal" min="10" max="300" step="10" value="60"></div>
       </div>
     </div>
     <p class="fine">Firms: Eurostat 2024, vehicle makers and suppliers with 50 or more staff. This is an industry screen, not proven demand. Teams, share and value are assumptions you set here. None is validated yet.</p>
@@ -664,11 +737,11 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
 
   <section class="stop c4" data-scene="ladder" data-chapter="Business" data-name="The model"><div class="in">
     <p class="kick">Business <em>The model</em></p>
-    <h2>Sell the entry today. Build the licence next.</h2>
+    <h2>Sell the entry offer today. Build the licence next.</h2>
     <div class="price">
       <div><b>Entry</b><strong>available</strong><span>Signal synthesis for existing test chains</span><em>per project</em></div>
       <div><b>Integration</b><strong>planned</strong><span>Vehicle runtime, built for one model and its hardware</span><em>per vehicle model</em></div>
-      <div><b>Licence</b><strong>planned</strong><span>Vehicle and server software, maintenance and model care</span><em>per year</em></div>
+      <div><b>Licence</b><strong>planned</strong><span>Vehicle and server software, maintenance and model updates</span><em>per year</em></div>
     </div>
     <p class="fine">Business-model hypothesis. Units, prices and willingness to pay stay open until customer interviews and pilots confirm them.</p>
     <button class="more" data-detail="model">Customer value and what scales <svg class="ic"><use href="#i-open"/></svg></button>
@@ -695,7 +768,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
       <li><b>Months 13–18</b>Fleet learning and decision support, tested against simple baselines</li>
       <li><b>Months 19–24</b>Prepare repeat delivery, then continue or stop</li>
     </ol>
-    <p class="fine">Working plan. It depends on founding grants that are in preparation. Start date and staffing are not confirmed.</p>
+    <p class="fine">Working plan. It depends on start-up grants that are being prepared. Start date and staffing are not confirmed.</p>
     <button class="more" data-detail="plan">The plan in detail <svg class="ic"><use href="#i-open"/></svg></button> <button class="more" data-detail="team">Meet the team <svg class="ic"><use href="#i-open"/></svg></button>
   </div></section>
 
@@ -705,9 +778,9 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     <p class="lead">The first building block is proven in research. The open questions are commercial.</p>
     <div class="ask"><small>Let’s talk</small>We would value your view on three points: which customer to win first, how to price a tool like this, and what a company around it should look like.</div>
     <div class="by">
-      <span><b>Dr.-Ing. Tim Martini</b>Hochschule Esslingen</span>
-      <span><b>Philip Döbler</b>Hochschule Esslingen</span>
-      <span><b>Sebastian Körner</b>Hochschule Esslingen</span>
+      <span><b>Tim Martini</b>University of Applied Sciences Esslingen</span>
+      <span><b>Philip Döbler</b>University of Applied Sciences Esslingen</span>
+      <span><b>Sebastian Körner</b>University of Applied Sciences Esslingen</span>
     </div>
     <div class="start"><button class="ghost" data-goto="0">Back to the start</button></div>
   </div></section>
@@ -737,8 +810,8 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   </div>
   <h3>Where the need comes from</h3>
   <div class="cols src">
-    <div><i data-ico="book"></i><b>Three doctoral research paths at Hochschule Esslingen</b><p class="yes"><small>Shows</small>The same engineering gap from three sides: test emulation, thermal design, calibration</p><p class="no"><small>Does not show</small>A customer’s willingness to pay</p></div>
-    <div><i data-ico="chat"></i><b>Nine documented expert conversations and six further exchanges while the research consortium formed</b><p class="yes"><small>Shows</small>The gap matters across road, rail, defence and aviation</p><p class="no"><small>Does not show</small>A customer, a pilot or an order</p></div>
+    <div><i data-ico="book"></i><b>Three doctoral research projects at University of Applied Sciences Esslingen</b><p class="yes"><small>Shows</small>The same engineering gap from three sides: test emulation, thermal design, calibration</p><p class="no"><small>Does not show</small>A customer’s willingness to pay</p></div>
+    <div><i data-ico="chat"></i><b>Nine documented expert conversations and six more exchanges while the research consortium was forming</b><p class="yes"><small>Shows</small>The gap matters across road, rail, defence and aviation</p><p class="no"><small>Does not show</small>A customer, a pilot or an order</p></div>
   </div>
   <p class="status hyp">Status: the need is supported by research and industry dialogue. What it costs one named customer is still open.</p>
 </template>
@@ -750,7 +823,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   <h3>What the encoder stores per vehicle</h3>
   <figure class="viz wide"><div data-viz="record"></div><figcaption><span class="tagc">Schematic</span>The count tables used today, plus the parameters of the pair copulas, with schema, units and version.</figcaption></figure>
   <h3>Results on real fleet data</h3>
-  <p>The method is being developed and tested on fleet data of an industry partner. The figures appear here once a released version exists.</p>
+  <p>The method is being developed and tested on an industry partner’s fleet data. The figures appear here once a approved version exists.</p>
   <div class="figs">
     <figure class="fig pending" data-slot="fleet-pairs"><div class="ph" role="img" aria-label="Placeholder: Pairs of loads in the fleet"><span>Figure pending release</span></div><figcaption><b>Pairs of loads in the fleet</b>Measured dependence between the selected signals, pair by pair.</figcaption></figure>
     <figure class="fig pending" data-slot="fleet-joint-exceedance"><div class="ph" role="img" aria-label="Placeholder: Joint extremes: data and model"><span>Figure pending release</span></div><figcaption><b>Joint extremes: data and model</b>How often several loads are high at once, measured and from the vine model.</figcaption></figure>
@@ -775,7 +848,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   <p class="lead">Three invented examples. They show the form of an answer, not a result.</p>
   <div class="call vis">
     <div class="q"><small>Usage groups</small>“Which usage groups does our fleet have, and do they need their own variants?”</div>
-    <div class="a">The usage-groups tool finds groups across the climate zones; one often drives fully loaded uphill. Each group comes with a representative customer. Whether a group becomes a variant is your decision.</div>
+    <div class="a">The usage-groups tool finds groups across the climate zones. One group often drives fully loaded uphill. Each group comes with a representative customer. Whether a group becomes a variant is your decision.</div>
     <div class="q meta"><small>Shown with the answer</small><span class="pill">Partial profile of the development fleet</span><span class="pill">Checked model version</span><span class="pill">Assignment per vehicle with confidence</span><span class="pill">Complete profiles only</span></div>
     <figure><div data-viz="groups"></div><figcaption><span class="tagc">Invented</span>one dot per vehicle, one ring per representative customer</figcaption></figure>
   </div>
@@ -783,11 +856,11 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     <div class="q"><small>Sizing</small>“Which radiator area is enough for 95% of our customers?”</div>
     <div class="a">The sizing tool calculates with the representative customer for the 95th percentile. Heat and full load rarely coincide, so less area is enough than when every signal is sized on its own.</div>
     <div class="q meta"><small>Shown with the answer</small><span class="pill">Partial profile of the development fleet</span><span class="pill">Checked model version</span><span class="pill">Area with interval</span><span class="pill">Without trailer operation</span></div>
-    <figure><div data-viz="sizing"></div><figcaption><span class="tagc">Invented</span>lengths without scale</figcaption></figure>
+    <figure><div data-viz="sizing"></div><figcaption><span class="tagc">Invented</span>lengths not to scale</figcaption></figure>
   </div>
   <div class="call vis">
     <div class="q"><small>Test coverage</small>“Which load combinations are missing in our test programme?”</div>
-    <div class="a">The test-coverage tool compares the programme with the operating points of the fleet. Uphill driving in heat at a high state of charge is missing; a test case for it is attached as a proposal.</div>
+    <div class="a">The test-coverage tool compares the programme with the operating points of the fleet. Uphill driving in heat at a high state of charge is missing. A test case for it is attached as a proposal.</div>
     <div class="q meta"><small>Shown with the answer</small><span class="pill">Partial profile of the development fleet</span><span class="pill">Checked model version</span><span class="pill">Coverage per combination</span><span class="pill">Recorded signals only</span></div>
     <figure><div data-viz="coverage"></div><figcaption><span class="tagc">Invented</span>filled: tested · dots: fleet · dashed: missing</figcaption></figure>
   </div>
@@ -804,7 +877,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   <table class="mat">
     <tr><th>Building block</th><th>Status</th><th>Basis</th></tr>
     <tr><td>Signal synthesis for SiL / HiL test chains</td><td><span class="meter" data-l="4" data-viz="meter"></span><span class="chip ok">available</span></td><td>Martini (2026): 189 trips, 2,900 km. No completed commercial delivery yet</td></tr>
-    <tr><td>Vine-copula encoding of fleet loads</td><td><span class="meter" data-l="3" data-viz="meter"></span><span class="chip run">in progress</span></td><td>Method work on real fleet data of an industry partner. Conference paper accepted for the Vienna Motor Symposium, April 2027</td></tr>
+    <tr><td>Vine-copula encoding of fleet loads</td><td><span class="meter" data-l="3" data-viz="meter"></span><span class="chip run">in progress</span></td><td>Method work on an industry partner’s real fleet data. Conference paper accepted for the Vienna Motor Symposium, April 2027</td></tr>
     <tr><td>Runtime on a customer’s control unit</td><td><span class="meter" data-l="2" data-viz="meter"></span><span class="chip plan">planned</span></td><td>To be built per vehicle model and tested on the target hardware</td></tr>
     <tr><td>Closed server software for fleet analysis</td><td><span class="meter" data-l="2" data-viz="meter"></span><span class="chip plan">planned</span></td><td>Product work: schema, version checks, customer integration</td></tr>
     <tr><td>Fleet learning and decision support</td><td><span class="meter" data-l="2" data-viz="meter"></span><span class="chip plan">planned</span></td><td>Must show a gain over simpler models</td></tr>
@@ -818,7 +891,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   </div>
   <p>Published: Martini, T. (2026), Springer Vieweg, <a href="https://doi.org/10.1007/978-3-658-52931-4" rel="noopener">DOI 10.1007/978-3-658-52931-4</a>.</p>
   <div class="figs">
-    <figure class="fig pending" data-slot="fleet-model-check"><div class="ph" role="img" aria-label="Placeholder: Model against held-out vehicles"><span>Figure pending release</span></div><figcaption><b>Model against held-out vehicles</b>How well the model fitted on one part of the fleet describes vehicles it has not seen.</figcaption></figure>
+    <figure class="fig pending" data-slot="fleet-model-check"><div class="ph" role="img" aria-label="Placeholder: Model against held-out vehicles"><span>Figure pending release</span></div><figcaption><b>Model against held-out vehicles</b>How well the model fitted to one part of the fleet describes vehicles it has not seen.</figcaption></figure>
     <figure class="fig pending" data-slot="fleet-design-effect"><div class="ph" role="img" aria-label="Placeholder: Effect on a design decision"><span>Figure pending release</span></div><figcaption><b>Effect on a design decision</b>What changes in a sizing decision when joint loads are used instead of separate ones.</figcaption></figure>
   </div>
 </template>
@@ -843,7 +916,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
       <div><b>OKIT</b><span>Test catalogue and access layer</span></div>
     </section>
     <section><h4><i data-ico="book"></i>Research</h4>
-      <div><b>Hochschule Esslingen</b><span>Statistics and domain-specific AI</span></div>
+      <div><b>University of Applied Sciences Esslingen</b><span>Statistics and domain-specific AI</span></div>
       <div><b>FKFS</b><span>Vehicle and component models</span></div>
     </section>
     <section><h4><i data-ico="link"></i>Transfer and standards</h4>
@@ -859,7 +932,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   <ol class="tl">
     <li class="done"><b>30 October 2026</b>Outline submitted</li>
     <li><b>By February 2027</b>Selection expected</li>
-    <li><b>May 2027 at the earliest</b>Start of the project</li>
+    <li><b>May 2027 at the earliest</b>Project start</li>
   </ol>
   <div class="cols">
     <div><i data-ico="doc"></i><b>Programme</b><p>BMFTR lead projects “Industrial, domain-specific AI”. Two stages: outline first, full applications on invitation.</p></div>
@@ -867,14 +940,14 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   </div>
   <h3>Research team as published</h3>
   <div class="people">
-    <div><i>MA</i><b>Prof. Dr.-Ing. Michael Auerbach</b><span>Project lead · Hochschule Esslingen</span></div>
-    <div><i>TM</i><b>Dr.-Ing. Tim Martini</b><span>Scientific lead · Hochschule Esslingen</span></div>
-    <div><i>GG</i><b>Prof. Dr. rer. nat. Gabriele Gühring</b><span>Statistical methods · Hochschule Esslingen</span></div>
-    <div><i>DW</i><b>Prof. Dr. David Wichmann</b><span>AI methods · Hochschule Esslingen</span></div>
-    <div><i>AK</i><b>Prof. Dr.-Ing. André Casal Kulzer</b><span>Powertrain and component models · University of Stuttgart and FKFS</span></div>
-    <div><i>MG</i><b>Dr.-Ing. Michael Grill</b><span>Powertrain and component models · University of Stuttgart and FKFS</span></div>
+    <div><i>MA</i><b>Michael Auerbach</b><span>Professor at University of Applied Sciences Esslingen, project lead</span></div>
+    <div><i>TM</i><b>Tim Martini</b><span>Scientific lead at University of Applied Sciences Esslingen</span></div>
+    <div><i>GG</i><b>Gabriele Gühring</b><span>Professor at University of Applied Sciences Esslingen, statistical methods</span></div>
+    <div><i>DW</i><b>David Wichmann</b><span>Professor at University of Applied Sciences Esslingen, AI methods</span></div>
+    <div><i>AK</i><b>André Casal Kulzer</b><span>Professor at University of Stuttgart and FKFS, powertrain and component models</span></div>
+    <div><i>MG</i><b>Michael Grill</b><span>University of Stuttgart and FKFS, powertrain and component models</span></div>
   </div>
-  <p class="status hyp">Status: applied for, not granted. Roles as published on <a href="https://load-encode.de" rel="noopener">load-encode.de</a>; the grouping is ours. The partners are not customers of a future company.</p>
+  <p class="status hyp">Status: applied for, not granted. Roles as published on <a href="https://load-encode.de" rel="noopener">load-encode.de</a>. The grouping is ours. The partners are not customers of a future company.</p>
 </template>
 
 <template id="d-market" data-title="Business · How we count">
@@ -883,7 +956,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   <div class="tiles">
     <div class="open"><i data-ico="target"></i><b>Share that fits and can buy</b><p>Open. No reliable source found.</p></div>
     <div class="open"><i data-ico="coin"></i><b>Value per team and year</b><p>Open. To come from interviews and pilots.</p></div>
-    <div><i data-ico="alert"></i><b>Do not add the two rows</b><p>DACH is part of the EU-27 figure for Germany and Austria. The supplier class also contains firms without their own development.</p></div>
+    <div><i data-ico="alert"></i><b>Do not add the two rows</b><p>Germany and Austria are counted in both the DACH and the EU-27 figure. The supplier class also contains firms without their own development.</p></div>
   </div>
   <h3>What the calculator does</h3>
   <div class="eq">
@@ -903,7 +976,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   </div>
   <div class="cols">
     <div><i data-ico="user"></i><b>Who pays</b><p>Our hypothesis: the lead of development or validation, from an R&amp;D, validation or software budget. Budget owner and procurement path are unconfirmed.</p></div>
-    <div><i data-ico="layers"></i><b>What can scale</b><p><span class="pill">Server software</span><span class="pill">Schema</span><span class="pill">Model library</span><span class="pill">Integration patterns</span></p><p>Integration per vehicle model stays work. Whether it gets cheaper with repetition must be measured.</p></div>
+    <div><i data-ico="layers"></i><b>What can scale</b><p><span class="pill">Server software</span><span class="pill">Schema</span><span class="pill">Model library</span><span class="pill">Integration patterns</span></p><p>Integration for each vehicle model remains project work. Whether it gets cheaper with repetition has to be measured.</p></div>
   </div>
   <h3>Customer value as a formula</h3>
   <figure class="viz wide"><div data-viz="roi"></div><figcaption><span class="tagc">Schematic</span>What a first customer case has to fill in.</figcaption></figure>
@@ -944,9 +1017,9 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     <li><b>Month 24</b>Decision to continue or to stop</li>
   </ol>
   <div class="cols">
-    <div><i data-ico="coin"></i><b>Runway</b><p>Founding grants for university spin-offs are in preparation. They are meant to carry product development and customer validation.</p></div>
+    <div><i data-ico="coin"></i><b>Runway</b><p>Start-up grants for university spin-offs are being prepared. They are meant to carry product development and customer validation.</p></div>
     <div><i data-ico="flag"></i><b>After month 24</b><p>Continue with licence revenue, a strategic partner or seed capital, or stop. Whether venture capital fits better than revenue or a partner is still to be assessed.</p></div>
-    <div><i data-ico="scale"></i><b>Separate from research</b><p>Work plan, staff and cost stay separate from the research consortium.</p></div>
+    <div><i data-ico="scale"></i><b>Separate from research</b><p>Work plan, staff and costs stay separate from the research consortium.</p></div>
   </div>
   <p class="status plan">Status: internal working plan. No confirmed calendar dates, budgets or acceptance thresholds.</p>
 </template>
@@ -954,7 +1027,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
 <template id="d-team" data-title="Next · The team">
   <h3>Three engineers from one institute</h3>
   <div class="people big">
-    <div><i>TM</i><b>Dr.-Ing. Tim Martini</b><span>Doctorate completed in 2026</span><p><span class="pill">Road-test emulation</span><span class="pill">SiL</span><span class="pill">Signal synthesis</span></p><div class="avail"><u style="left:0;right:0"></u></div><small>Available now</small></div>
+    <div><i>TM</i><b>Tim Martini</b><span>Doctorate completed in 2026</span><p><span class="pill">Road-test emulation</span><span class="pill">SiL</span><span class="pill">Signal synthesis</span></p><div class="avail"><u style="left:0;right:0"></u></div><small>Available now</small></div>
     <div><i>PD</i><b>Philip Döbler</b><span>Doctoral researcher</span><p><span class="pill">Thermal-system development</span><span class="pill">Copula modelling</span><span class="pill">Validation</span></p><div class="avail"><u style="left:42%;right:0"></u></div><small>Available from October 2027</small></div>
     <div><i>SK</i><b>Sebastian Körner</b><span>Planned team member</span><p><span class="pill">Hybrid-system calibration</span><span class="pill">XiL</span><span class="pill">Functional validation</span></p><div class="avail open"><u style="left:0;right:0"></u></div><small>Availability to be confirmed</small></div>
   </div>
@@ -962,10 +1035,10 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   <h3>What the team still needs</h3>
   <div class="tiles">
     <div class="open"><i data-ico="coin"></i><b>Business experience</b><p>Pricing, first customers and the financing plan are outside our engineering background.</p></div>
-    <div class="open"><i data-ico="user"></i><b>An independent mentor</b><p>Founding grants expect one, and so does good practice.</p></div>
+    <div class="open"><i data-ico="user"></i><b>An independent mentor</b><p>Start-up grants expect one, and so does good practice.</p></div>
     <div class="open"><i data-ico="flag"></i><b>A first paying customer</b><p>Every number in the business case waits for one real case.</p></div>
   </div>
-  <p class="status hyp">Status: team plan. Employment shares and the mentor are open. Coaching on founding: Hochschule Esslingen.</p>
+  <p class="status hyp">Status: team plan. Time commitments and the mentor are open. Start-up coaching: University of Applied Sciences Esslingen.</p>
 </template>
 
 <template id="d-usecases" data-title="Method · All use cases">
@@ -987,8 +1060,8 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   </div>
   <h3>What it is not</h3>
   <p><span class="pill no">Predictive maintenance</span><span class="pill no">Remaining life</span><span class="pill no">Operations planning</span></p>
-  <p>States of single vehicles enter only as a fleet distribution.</p>
-  <p class="status plan">Status: target picture of the research project. Which question a pilot uses to measure the benefit is agreed with its users.</p>
+  <p>The state of an individual vehicle enters only as part of a fleet distribution.</p>
+  <p class="status plan">Status: target state of the research project. Which question a pilot uses to measure the benefit is agreed with its users.</p>
 </template>
 
 <template id="d-segments" data-title="Method · Segments from use">
@@ -1005,7 +1078,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     </div>
     <div class="sg-main"><div class="sg-map" id="sgMap"></div><div class="sg-side" id="sgSide"></div></div>
     <p class="sg-read" id="sgRead" aria-live="polite"></p>
-    <p class="fine sg-key"><span class="tagc">Simulated</span><b>Point:</b> one simulated vehicle, pale where it lies between two segments. <b>Outline:</b> half of a segment’s vehicles lie inside. <b>Letter:</b> the segment’s representative, a simulated vehicle next to its centre. <b>Arrow:</b> one load; arrows that point the same way rise together. <b>Radar:</b> the representative’s rank in the fleet, clockwise from the top: speed, cooling load, vibration, climate control, payload, gradient. The inner ring is the fleet median.</p>
+    <p class="fine sg-key"><span class="tagc">Simulated</span><b>Point:</b> one simulated vehicle, pale where it lies between two segments. <b>Outline:</b> half of a segment’s vehicles lie inside. <b>Letter:</b> the segment’s representative, a simulated vehicle next to its centre. <b>Arrow:</b> one load. Arrows that point the same way rise together. <b>Radar:</b> the representative’s rank in the fleet, clockwise from the top: speed, cooling load, vibration, climate control, payload, gradient. The inner ring is the fleet median.</p>
     <div class="sg-out" id="sgOut"></div>
     <p class="say" id="sgSay"></p>
     <div class="tiles">
@@ -1022,12 +1095,12 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     <div><i data-ico="chart"></i><b>The map only shows them</b><p>Six loads cannot be drawn. The map uses the two directions that carry most of the spread.</p></div>
   </div>
   <p>A segment is a group of customers who load the vehicle alike, wherever they live. Each segment can get its own validation case, sized on its representative vehicle instead of on a worst case stacked from every load.</p>
-  <p class="status plan">Status: an example on a simulated fleet, not a result. 5,000 vehicles were drawn from assumed distributions of six loads, coupled by a vine copula; 2,000 of them are shown. No measurement, no customer data. With real fleet records, the distributions and the copula are estimated from the data, and the number of segments is agreed with the users.</p>
+  <p class="status plan">Status: an example on a simulated fleet, not a result. 5,000 vehicles were drawn from assumed distributions of six loads, coupled by a vine copula, and 2,000 of them are shown. No measurement, no customer data. With real fleet records, the distributions and the copula are estimated from the data, and the number of segments is agreed with the users.</p>
 </template>
 
 <template id="d-size" data-title="Method · Why the record stays small">
   <h3>Count the values yourself</h3>
-  <p class="lead">A table of every combination of every signal grows with each signal that is added. A vine copula keeps today’s separate counts and adds a few numbers per pair of signals.</p>
+  <p class="lead">A table of every combination of values across all signals grows with each signal added. A vine copula keeps today’s separate counts and adds a few numbers per pair of signals.</p>
   <div class="card flat">
     <div class="ctl">
       <div><label for="szD">Signals <output id="szDo"></output></label><input type="range" id="szD" min="2" max="10" step="1" value="6"></div>
@@ -1045,7 +1118,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
 </template>
 
 <template id="d-copula" data-title="Method · What a copula keeps">
-  <h3>The single distributions and the dependence, kept apart</h3>
+  <h3>Each signal’s distribution and the dependence, kept apart</h3>
   <p class="lead">A copula describes how several signals move together, separately from how each one is distributed.</p>
   <figure class="viz wide"><div data-viz="copula3"></div><figcaption><span class="tagc">Simulated</span>A vine copula arranges such pair models in a sequence of trees (Aas et al., 2009). Many signals are covered by pair building blocks, so the model stays small.</figcaption></figure>
   <h3>Try the dependence</h3>
@@ -1069,7 +1142,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   <h3>Counting on the vehicle, learning on the server</h3>
   <div class="zones">
     <div><i data-ico="chip"></i><small>On the vehicle or at the data owner</small><b>Count</b><p>The tree structure is fixed in advance and the same for every vehicle. The control unit only updates the dependence parameters. Nothing is trained on the vehicle.</p></div>
-    <div class="gap"><i data-ico="doc"></i><small>Crosses the boundary</small><b>One record per vehicle</b><p>With origin and revision. Raw data stays with its owner.</p></div>
+    <div class="gap"><i data-ico="doc"></i><small>Crosses the boundary</small><b>One record per vehicle</b><p>Each with its origin and revision. Raw data stays with its owner.</p></div>
     <div><i data-ico="net"></i><small>On the company server</small><b>Learn</b><p>The records of many vehicles form the fleet model. A graph-based network is to learn on it, and a generator produces loads for simulation and test bench.</p></div>
   </div>
   <h3>Three stages of capture</h3>
@@ -1086,7 +1159,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   <h3>The network learns, the tools compute, the agent explains</h3>
   <div class="flow">
     <div><i data-ico="net"></i><b>Learn</b><p>A graph-based neural network learns from the fleet records which vehicles are used alike, completes missing parts of a profile and flags load combinations that no test covers.</p><small>Tested against a simple model on the same numbers</small></div>
-    <div><i data-ico="calc"></i><b>Compute</b><p>Checked engineering tools compute the number the decision depends on. A generator produces loads for the chosen customer group; a pre-trained powertrain model turns them into stress on the components.</p><small>Tested on held-out real data</small></div>
+    <div><i data-ico="calc"></i><b>Compute</b><p>Checked engineering tools compute the number the decision depends on. A generator produces loads for the chosen customer group. A pre-trained powertrain model turns them into stress on the components.</p><small>Tested on held-out real data</small></div>
     <div><i data-ico="chat"></i><b>Explain</b><p>An existing agent built on a large language model takes the question, calls the tools and explains the result. It never calculates. We do not develop language models.</p><small>Tested against the same agent without tools and against today’s process</small></div>
   </div>
   <h3>One request, seven steps</h3>
@@ -1111,7 +1184,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     <div><i data-ico="link"></i><b>The agent stays replaceable</b><p>The contract is tied to no protocol and no agent platform. The agent sees approved partial profiles only.</p></div>
     <div><i data-ico="clock"></i><b>What gets measured</b><p>Task quality, failure cases and time to decision: with the agent, without it and in today’s process. Without a benefit, a plain query interface remains.</p></div>
   </div>
-  <p class="status plan">Status: planned. The three tools are examples for the three questions; which ones are built is agreed with the pilot users.</p>
+  <p class="status plan">Status: planned. The three tools are examples for the three questions. Which ones are built is agreed with the pilot users.</p>
 </template>
 
 <template id="d-privacy" data-title="Method · Trust boundaries">
@@ -1132,13 +1205,13 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   <h3>One description of use for requirements and tests</h3>
   <p class="lead">Development runs down a V from vehicle to component requirements and back up through testing. Today mostly separate counts flow back from the customer.</p>
   <div class="pick solo" id="vmPick"><button data-vm="today" aria-pressed="false">Today</button><button class="on" data-vm="new" aria-pressed="true">With usage models</button></div>
-  <figure class="viz wide"><div data-viz="vmodel" id="vmFig" data-mode="new"></div><figcaption><span class="tagc">Target picture</span>Vehicle testing reports the deviation from real use back. Switch to “Today” to compare.</figcaption></figure>
+  <figure class="viz wide"><div data-viz="vmodel" id="vmFig" data-mode="new"></div><figcaption><span class="tagc">Target state</span>Vehicle testing reports the deviation from real use back. Switch to “Today” to compare.</figcaption></figure>
   <h3>Two markets</h3>
   <div class="cols">
     <div><i data-ico="car"></i><b>Civil</b><p>Data arises with the customer and leaves the vehicle only with the keeper’s consent. Manufacturer, engineering service provider and component developer each form a trust zone.</p></div>
-    <div><i data-ico="shield"></i><b>Non-civil</b><p>A public layer sits above the manufacturer’s V: procurement sets the requirement, a test centre tests against it, the forces use the vehicle. Experience values exist. A checkable comparison of usage profile and test profile in coupled loads is missing.</p></div>
+    <div><i data-ico="shield"></i><b>Non-civil</b><p>A public layer sits above the manufacturer’s V: procurement sets the requirement, a test centre tests against it, the armed forces use the vehicle. Experience-based values exist. A checkable comparison of usage profile and test profile in coupled loads is missing.</p></div>
   </div>
-  <p class="status plan">Status: target picture of the research project. Which data may cross a boundary is decided by its owner.</p>
+  <p class="status plan">Status: target state of the research project. Which data may cross a boundary is decided by its owner.</p>
 </template>
 
 <template id="d-open" data-title="Method · What is new, what is open">
@@ -1146,13 +1219,13 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   <figure class="viz wide"><div data-viz="novel"></div><figcaption><span class="tagc">Our reading of the literature</span>Single building blocks are published. We found no method that updates the joint dependence of several signals from fleet loads inside the control unit, merges it across data owners and tests it on a named design or test decision.</figcaption></figure>
   <h3>Four research questions, each with a fallback</h3>
   <div class="rq">
-    <div><i>1</i><b>What must the record keep?</b><p>Which information on joint extremes and on the sequence of operating states must the record keep so that the design value is right, also when the control unit computes it?</p><small>Compared with</small><span class="pill">Classification matrices per channel</span><span class="pill">A pre-trained time-series model</span><small>Without a gain</small><span class="pill on">The simple generator with a validity limit</span></div>
+    <div><i>1</i><b>What must the record keep?</b><p>Which information on joint extremes and on the sequence of operating states must the record keep so that the design value is right, even when the control unit computes it?</p><small>Compared with</small><span class="pill">Classification matrices per channel</span><span class="pill">A pre-trained time-series model</span><small>Without a gain</small><span class="pill on">The simple generator with a validity limit</span></div>
     <div><i>2</i><b>Does the network learn more?</b><p>Does the network learn more than simple models from the same information?</p><small>Compared with</small><span class="pill">A plain parameter vector with tree methods</span><small>Without a gain</small><span class="pill on">The tools keep computing with the plain vector</span></div>
-    <div><i>3</i><b>Does the decision change?</b><p>Does the chain hit the named quantity so much better that the decision changes and time, test effort or risk of error fall?</p><small>Compared with</small><span class="pill">Today’s process</span><span class="pill">The tools without network and agent</span><small>Without a gain</small><span class="pill on">Today’s process stays</span></div>
+    <div><i>3</i><b>Does the decision change?</b><p>Does the chain predict the named quantity well enough to change the decision and to reduce time, test effort or risk of error?</p><small>Compared with</small><span class="pill">Today’s process</span><span class="pill">The tools without network and agent</span><small>Without a gain</small><span class="pill on">Today’s process stays</span></div>
     <div><i>4</i><b>What transfers?</b><p>Which part of the chain survives the change from one vehicle class to another?</p><small>Compared with</small><span class="pill">The two pilot lines</span><small>Without a gain</small><span class="pill on">Local building blocks with a documented limit</span></div>
   </div>
   <p>A negative finding is a valid result. Then the simpler method stays.</p>
-  <p class="status hyp">Status: research questions of the consortium project, as published on <a href="https://load-encode.de" rel="noopener">load-encode.de</a>. A company builds on the links that hold.</p>
+  <p class="status hyp">Status: research questions of the consortium project, as published on <a href="https://load-encode.de" rel="noopener">load-encode.de</a>. A company builds on the links that hold up.</p>
 </template>
 
 <template id="d-faq" data-title="Method · Hard questions">
@@ -1161,10 +1234,10 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     <details open><summary>Is this only statistics with an AI label?</summary><p>Statistics condenses the data. AI is planned on three levels above it, and each level must show against a simple method that it adds something. Otherwise the simple method stays.</p></details>
     <details><summary>Is this a chatbot on fleet data?</summary><p>The agent takes questions and explains results but never calculates. Every number comes from a checked tool with fixed inputs and outputs.</p></details>
     <details><summary>Load spectra have existed for decades. What is new?</summary><p>Keeping the joint dependence of several signals, including rare joint extremes, updating it on the vehicle or at the data owner and making it usable across data owners. Classification matrices per channel are today’s practice and the benchmark to beat.</p></details>
-    <details><summary>Why would a manufacturer not build this itself?</summary><p>It can; the single methods are published. One company reaches limits where usage data lies with several owners and must not be merged, or where suppliers are to work without raw data.</p></details>
-    <details><summary>Does the customer have to hand over raw data?</summary><p>No. Raw data stays with the data owner; only approved partial profiles are passed on.</p></details>
+    <details><summary>Why would a manufacturer not build this itself?</summary><p>It can, as the individual methods are published. A single company reaches limits where usage data is held by several owners and must not be merged, or where suppliers are to work without raw data.</p></details>
+    <details><summary>Does the customer have to hand over raw data?</summary><p>No. Raw data stays with the data owner. Only approved partial profiles are passed on.</p></details>
     <details><summary>Are the condensed data anonymous?</summary><p>Not automatically. They are treated as pseudonymous data and checked with attack tests before every release.</p></details>
-    <details><summary>Are new control units needed?</summary><p>Nothing is trained on the vehicle; the unit only updates the parameters of a given structure. Whether series units can compute the full record is measured in a campaign.</p></details>
+    <details><summary>Are new control units needed?</summary><p>Nothing is trained on the vehicle. The unit only updates the parameters of a given structure. Whether series units can compute the full record is measured in a campaign.</p></details>
     <details><summary>Telemetry already delivers raw data. Why condense?</summary><p>Where raw data reaches its owner by telemetry, the encoding runs there. Condensing mainly allows passing on and merging across trust boundaries, where rights limit the transfer of raw data.</p></details>
     <details><summary>Does it work for small fleets?</summary><p>Open. Small samples make estimates uncertain, and a smaller safety factor follows only if the precision is sufficient.</p></details>
     <details><summary>What if the AI brings no benefit?</summary><p>Then the simpler method stays and the finding is reported. Every research question has a fallback fixed in advance.</p></details>
@@ -1172,17 +1245,17 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   <p class="status">Answers as published for the research project on <a href="https://load-encode.de" rel="noopener">load-encode.de</a>.</p>
 </template>
 
-<template id="d-glossary" data-title="Method · Terms">
-  <h3>Terms used here</h3>
+<template id="d-glossary" data-title="Method · Glossary">
+  <h3>Terms used on this page</h3>
   <div class="gloss">
     <section><h4><i data-ico="scale"></i>Design</h4><dl>
-      <dt>Load and strength</dt><dd>Load is what use demands of a part; strength is what material and part can bear. Design keeps a distance between the two.</dd>
+      <dt>Load and strength</dt><dd>Load is what use demands of a part. Strength is what material and part can bear. Design keeps a margin between the two.</dd>
       <dt>Safety factor</dt><dd>The reserve between load and strength that covers uncertainty about use, production and ageing.</dd>
       <dt>Load spectrum</dt><dd>The frequency distribution of the loads a part sees over its use.</dd>
       <dt>Rainflow matrix</dt><dd>Classification of a signal into load cycles by amplitude and mean, standardised in DIN 45667-2.</dd>
     </dl></section>
     <section><h4><i data-ico="chart"></i>Statistics</h4><dl>
-      <dt>Copula</dt><dd>A function that describes how several signals hang together, separately from how each one is distributed.</dd>
+      <dt>Copula</dt><dd>A function that describes how several signals move together, separately from how each one is distributed.</dd>
       <dt>Vine copula</dt><dd>The dependence of many signals split into pair copulas that are arranged in a sequence of trees.</dd>
       <dt>Representative customer</dt><dd>A synthetic customer whose use stands for a chosen percentile of the fleet and keeps the coupling of the signals.</dd>
       <dt>Validity limit</dt><dd>The range for which a result is supported. Outside it the tool returns no number.</dd>
@@ -1190,7 +1263,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
     <section><h4><i data-ico="shield"></i>Data and trust</h4><dl>
       <dt>Record per vehicle</dt><dd>The planned compact profile of one vehicle: the distribution of each signal and the copula parameters in a tree of fixed structure.</dd>
       <dt>Fleet model</dt><dd>The records of many vehicles of one data owner, from which representative customers and test profiles can be produced.</dd>
-      <dt>Trust boundary</dt><dd>The border between vehicle, data owner and user, which data cross only after check and release.</dd>
+      <dt>Trust boundary</dt><dd>The border between vehicle, data owner and user, which data crosses only after a check and an approval.</dd>
       <dt>Partial profile</dt><dd>The part of a profile that a partner needs for its task, passed on a need-to-know basis.</dd>
     </dl></section>
     <section><h4><i data-ico="calc"></i>Tools and process</h4><dl>
@@ -1198,7 +1271,7 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
       <dt>Decision support system</dt><dd>A system that prepares a decision with data, calculation and uncertainty. People take the decision.</dd>
       <dt>Data-driven engineering</dt><dd>Design and testing that rest on measured use instead of blanket margins.</dd>
       <dt>Closed-loop engineering</dt><dd>Feeding what vehicles experience in operation back into the design and testing of the next generation.</dd>
-      <dt>AI-native fleet intelligence</dt><dd>Fleet knowledge from records that are built from the start so that an AI can learn on them.</dd>
+      <dt>AI-native fleet intelligence</dt><dd>Fleet knowledge from records that are built from the outset for an AI to learn from.</dd>
       <dt>Collective intelligence</dt><dd>Knowledge that arises from the contributions of many data owners without any of them handing over raw data.</dd>
     </dl></section>
   </div>
@@ -1210,10 +1283,10 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   <ol class="tl">
     <li class="done"><b>November 2026</b>Accepted as a virtual presentation</li>
     <li><b>31 January 2027</b>Manuscript</li>
-    <li><b>Early April 2027</b>English video instead of a talk in the hall</li>
+    <li><b>Early April 2027</b>An English video instead of a live talk at the venue</li>
     <li><b>21–23 April 2027</b>48th International Vienna Motor Symposium</li>
   </ol>
-  <p class="fine">Manuscript and video need the release of the industry partner.</p>
+  <p class="fine">Manuscript and video need approval from the industry partner.</p>
   <h3>What goes on stage and what stays closed</h3>
   <div class="duo lock">
     <section><h4><i data-ico="eye"></i>On stage in Vienna</h4>
@@ -1231,10 +1304,10 @@ h4 [data-ico]{margin:0;width:20px;height:20px}h4 [data-ico] svg{width:20px;heigh
   <h3>Why publish at all</h3>
   <div class="cols">
     <div><i data-ico="check"></i><b>Trust</b><p>A method that a customer is to rely on in a design decision needs the scrutiny of engineers in the field.</p></div>
-    <div><i data-ico="book"></i><b>Research</b><p>The paper is part of Philip Döbler’s doctoral research at Hochschule Esslingen.</p></div>
+    <div><i data-ico="book"></i><b>Research</b><p>The paper is part of Philip Döbler’s doctoral research at University of Applied Sciences Esslingen.</p></div>
     <div><i data-ico="shield"></i><b>Protection</b><p>A published principle becomes prior art, for others and for us. Whether a specific invention should be filed first is part of the planned legal check.</p></div>
   </div>
-  <p class="status plan">Status: accepted, not yet presented. The split between paper and product is our plan; the manuscript is checked against it before submission. No result of the paper is shown here.</p>
+  <p class="status plan">Status: accepted, not yet presented. The split between paper and product is our plan. The manuscript is checked against it before submission. No result of the paper is shown here.</p>
 </template>
 
 
@@ -1721,7 +1794,7 @@ SCENES.market = (t, R, age) => {
 
 /* ---------- 8 · the research consortium ---------- */
 const PARTNERS = ['Mercedes-AMG', 'Daimler Truck', 'Hitachi Rail', 'Spleenlab', 'tracetronic', 'M-H IT Solution', 'EDI', 'Wodivity',
-  'TROUT', 'OKIT', 'ARENA2036', 'prostep ivip', 'Hochschule Esslingen', 'FKFS', 'e-mobil BW', 'BAAINBw'];
+  'TROUT', 'OKIT', 'ARENA2036', 'prostep ivip', 'University of Applied Sciences Esslingen', 'FKFS', 'e-mobil BW', 'BAAINBw'];
 SCENES.consortium = (t, R) => {
   const B = box(R, 1.2, 640), mx = B.x + B.w / 2, my = B.y + B.h * .5, col = B.w * .2, rows = 8, gap = B.h * .8 / (rows - 1);
   PARTNERS.forEach((name, i) => {
@@ -2220,7 +2293,7 @@ let vizFill;
     b += Ar(226, 109, 366, 109, 'sm') + T(296, 98, 'put on ranks', 'tn', 'middle');
     b += T(385, 14, '2 · RANKS FROM 0 TO 1', 'tk') + B(385, 24, S, S, 'plot', 6) + B(385 + .8 * S, 24, .2 * S, .2 * S, 'corner', 0);
     for (let i = 0; i < N; i++) b += C(387 + u[i] * (S - 4), 22 + S - v[i] * (S - 4), 2, u[i] > .8 && v[i] > .8 ? 'p2' : 'p1');
-    b += TL(385, 214, 'What remains is how the two hang together. Top right: both high', 34, 'ts');
+    b += TL(385, 214, 'What remains is how the two move together. Top right: both high', 34, 'ts');
     b += Ar(571, 109, 711, 109, 'sm') + T(641, 98, 'fit a pair model', 'tn', 'middle');
     b += T(730, 14, '3 · PAIR COPULA', 'tk') + B(730, 24, S, S, 'plot', 6);
     [[100, 36], [72, 24], [42, 13]].forEach(([rx, ry]) => { b += `<ellipse cx="815" cy="109" rx="${rx}" ry="${ry}" transform="rotate(-45 815 109)" class="sm thin2"/>`; });
@@ -2604,7 +2677,7 @@ const SEG = {};
       $q('sgSide').innerHTML = cl.groups.map(G => `<button class="sg-card${state.focus === G.g ? ' on' : ''}" data-g="${G.g}" aria-pressed="${state.focus === G.g}"><i style="background:${COLORS[G.g]}">${LETTERS[G.g]}</i><span><b>${pct(G.share)}</b> of the fleet</span>${radar(G.u, COLORS[G.g], 74)}<em>${esc(G.name)}</em></button>`).join('');
       $q('sgOut').innerHTML =
         `<div><b>${pct(B.share[0] + B.share[1])}</b><span>of the spread of all six loads is visible on this map (${pct(B.share[0])} + ${pct(B.share[1])}).</span></div>` +
-        `<div><b>${cl.silhouette.toFixed(2)}</b><span>silhouette, where 1 means cleanly separate groups. ${cl.silhouette < .35 ? 'The fleet is a continuum: the segments are a useful cut, with fluid borders.' : 'The groups overlap at their borders.'}</span></div>` +
+        `<div><b>${cl.silhouette.toFixed(2)}</b><span>silhouette, where 1 means cleanly separate groups. ${cl.silhouette < .35 ? 'The fleet is a continuum: the segments are a useful way to divide it, with fuzzy borders.' : 'The groups overlap at their borders.'}</span></div>` +
         `<div class="hot"><b>${B.all90}</b><span>of ${N.toLocaleString('en-US')} vehicles are in the top 10% of all six loads at once. Only ${(B.all50 / N * 100).toFixed(1)}% are above the median in all six.</span></div>`;
       $q('sgSay').innerHTML = `Here: <b>${state.k} segments</b> → ${state.k} validation cases, or even ${state.k} product variants.`;
       $q('sgTable').innerHTML = `<table><tr><th>Segment</th><th>Share</th><th>Use</th>${DIMS.map(d => `<th>${d.label}</th>`).join('')}</tr>` +
@@ -2614,7 +2687,8 @@ const SEG = {};
       root.querySelectorAll('button[data-sg="design"]').forEach(b => { b.classList.toggle('on', state.design); b.setAttribute('aria-pressed', state.design); });
       say();
     }
-    const idle = 'Point at a vehicle, a letter or a diamond to read its values. Click a letter to single out a segment, an arrow to colour by that load.';
+    const touch = matchMedia('(hover: none)').matches;
+    const idle = touch ? 'Tap a vehicle, a letter or a diamond to read its values. Tap a letter to single out a segment, an arrow to colour by that load.' : 'Point at a vehicle, a letter or a diamond to read its values. Click a letter to single out a segment, an arrow to colour by that load.';
     function say(t) { $q('sgRead').textContent = t || idle; }
 
     root.addEventListener('click', e => {
@@ -2629,7 +2703,7 @@ const SEG = {};
       draw();
     });
     const map = $q('sgMap');
-    map.addEventListener('pointermove', e => {
+    const probe = e => {
       const svg = map.firstElementChild, r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
       const ring = $q('sgRing'), cl = cut(state.k), t = e.target.closest('[data-g], [data-design], [data-dim]');
       ring.setAttribute('visibility', 'hidden');
@@ -2641,8 +2715,10 @@ const SEG = {};
       if (best < 0) return say();
       ring.setAttribute('cx', f(px[best])); ring.setAttribute('cy', f(py[best])); ring.setAttribute('visibility', 'visible');
       say(vehicle(best, `One simulated vehicle, segment ${LETTERS[cl.lab[best]]}`));
-    });
-    map.addEventListener('pointerleave', () => { const ring = $q('sgRing'); if (ring) ring.setAttribute('visibility', 'hidden'); say(); });
+    };
+    map.addEventListener('pointermove', probe);
+    map.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') probe(e); });   // a tap reads the values, as pointing does with a mouse
+    map.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; const ring = $q('sgRing'); if (ring) ring.setAttribute('visibility', 'hidden'); say(); });
     draw();
     map.scrollLeft = (map.scrollWidth - map.clientWidth) / 2;        // narrow screens scroll the map sideways; start in its middle
   };
@@ -2668,7 +2744,7 @@ jointUpdate(state.rho);
 /* ---------- market scenario: every input except the number of firms is the reader's assumption ---------- */
 const mPer = $('mPer'), mFit = $('mFit'), mVal = $('mVal'), mRegion = $('mRegion');
 function money(eur) {
-  return eur >= 1e6 ? '€' + (eur / 1e6).toFixed(eur >= 1e7 ? 0 : 1) + ' m' : '€' + num(Math.round(eur / 1e3)) + ' k';
+  return eur >= 1e6 ? '€' + (eur / 1e6).toFixed(eur >= 1e7 ? 0 : 1) + 'm' : '€' + num(Math.round(eur / 1e3)) + 'k';
 }
 function market() {
   const pick = mRegion.querySelector('.on'), firms = +pick.dataset.firms;
@@ -2676,8 +2752,8 @@ function market() {
   const teams = Math.round(firms * per * fit / 100);
   state.region = pick.dataset.key; state.teams = teams;
   $('mTeams').textContent = num(teams);
-  $('mPerO').textContent = per; $('mFitO').textContent = fit + '%'; $('mValO').textContent = '€' + num(val / 1000) + ' k';
-  $('mSum').innerHTML = `<b>${num(firms)}</b> firms × <b>${per}</b> × <b>${fit}%</b> = <b>${num(teams)}</b> teams. At <b>€${num(val / 1000)} k</b> each: <b>${money(teams * val)}</b> a year.`;
+  $('mPerO').textContent = per; $('mFitO').textContent = fit + '%'; $('mValO').textContent = '€' + num(val / 1000) + 'k';
+  $('mSum').innerHTML = `<b>${num(firms)}</b> firms × <b>${per}</b> × <b>${fit}%</b> = <b>${num(teams)}</b> teams. At <b>€${num(val / 1000)}k</b> each: <b>${money(teams * val)}</b> a year.`;
   [mPer, mFit, mVal].forEach(fillTrack);
 }
 [mPer, mFit, mVal].forEach(i => i.addEventListener('input', market));
@@ -2737,6 +2813,12 @@ function tauUpdate() {
 detail.addEventListener('input', e => {
   if (e.target.id === 'szD' || e.target.id === 'szK') sizeUpdate();
   if (e.target.id === 'cpT') tauUpdate();
+});
+/* phones: wide drawings fit the screen, a tap enlarges one so that its labels can be read (no effect on wider screens) */
+detail.addEventListener('click', e => {
+  if (!matchMedia('(max-width: 760px)').matches || e.target.closest('button, a, summary, input')) return;
+  const v = e.target.closest('.viz.wide, .szv');
+  if (v) v.classList.toggle('zoomed');
 });
 /* deep dive: the V-model today and with usage models */
 detail.addEventListener('click', e => {
